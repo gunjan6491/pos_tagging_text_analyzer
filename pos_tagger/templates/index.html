@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POS_Tagging_Text_Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>WELCOME TO POS TAGGER AND TEXT ANALYZER</h1>
+      <p>Enter the text here....</p>
+      <form method="post">
+        <textarea name="text" placeholder="Enter text" required></textarea>
+
+        <button type="submit">Analyze</button>
+      </form>
+
+      {% if tagged %}
+
+<div class="result">
+
+    <h2>POS Tagging Results</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Word</th>
+                <th>POS Tag</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for word, tag in tagged %}
+            <tr>
+                <td>{{ word }}</td>
+                <td>{{ tag }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endif %}
+
+
+{% if analyzed %}
+
+<div class="result">
+
+    <h2>Text Analysis</h2>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Word Count</h3>
+            <p>{{ analyzed.word_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Sentence Count</h3>
+            <p>{{ analyzed.sentence_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Character Count</h3>
+            <p>{{ analyzed.char_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Unique Words</h3>
+            <p>{{ analyzed.unique_words }}</p>
+        </div>
+
+    </div>
+
+    <h3>Word Frequency</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Word</th>
+                <th>Frequency</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for word, frequency in analyzed.word_frequency.items() %}
+            <tr>
+                <td>{{ word }}</td>
+                <td>{{ frequency }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

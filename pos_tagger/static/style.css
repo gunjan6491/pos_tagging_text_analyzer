@@ -1,0 +1,389 @@
+
+/* ==============================
+   POS TAGGER & TEXT ANALYZER
+   Modern Navy + Lavender Theme
+================================ */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e1b4b,
+        #312e81
+    );
+
+    color: #f8fafc;
+
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+
+    background: rgba(30, 27, 75, 0.92);
+
+    padding: 40px;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(196, 181, 253, 0.5);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #e9d5ff;
+
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Description */
+.container > p {
+    text-align: center;
+
+    font-size: 17px;
+    color: #cbd5e1;
+
+    margin-bottom: 25px;
+}
+
+/* Form */
+form {
+    width: 100%;
+}
+
+/* Textarea */
+textarea {
+    display: block;
+
+    width: 100%;
+    height: 180px;
+
+    padding: 20px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: #1e293b;
+    background: #f8fafc;
+
+    border: 2px solid #c4b5fd;
+    border-radius: 16px;
+
+    resize: vertical;
+    outline: none;
+
+    margin-bottom: 20px;
+
+    transition: 0.3s ease;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+textarea:focus {
+    border-color: #facc15;
+
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.15);
+}
+
+/* Analyze Button */
+button {
+    display: block;
+
+    width: 100%;
+    padding: 16px;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #1e1b4b;
+
+    background: linear-gradient(
+        135deg,
+        #c4b5fd,
+        #a5b4fc
+    );
+
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(
+        135deg,
+        #facc15,
+        #fbbf24
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Sections */
+.result {
+    margin-top: 35px;
+    padding: 30px;
+
+    background: #f8fafc;
+
+    border-radius: 18px;
+
+    border: 1px solid #ddd6fe;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    color: #1e293b;
+}
+
+/* Result Headings */
+.result h2 {
+    text-align: center;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    color: #312e81;
+
+    margin-bottom: 25px;
+}
+
+/* Statistics Cards */
+.stats {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(150px, 1fr)
+    );
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+/* Individual Card */
+.card {
+    background: linear-gradient(
+        135deg,
+        #ede9fe,
+        #e0e7ff
+    );
+
+    padding: 25px 15px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    border: 1px solid #c4b5fd;
+
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+
+/* Card Title */
+.card h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #475569;
+
+    margin-bottom: 12px;
+}
+
+/* Card Number */
+.card p {
+    font-size: 30px;
+    font-weight: 800;
+
+    color: #4f46e5;
+
+    margin: 0;
+}
+
+/* Tables */
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+    margin-bottom: 25px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+/* Table Header */
+th {
+    padding: 16px;
+
+    background: #312e81;
+
+    color: #f8fafc;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-align: left;
+}
+
+/* Table Cells */
+td {
+    padding: 14px 16px;
+
+    color: #334155;
+
+    font-size: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Alternate Rows */
+tbody tr:nth-child(even) {
+    background: #ede9fe;
+}
+
+tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+/* Table Hover */
+tbody tr:hover {
+    background: #ddd6fe;
+
+    transition: 0.2s ease;
+}
+
+/* Character Count if used */
+.character-count {
+    text-align: right;
+
+    font-size: 13px;
+    color: #cbd5e1;
+
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 25px 18px;
+
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .container > p {
+        font-size: 15px;
+    }
+
+    textarea {
+        height: 150px;
+        font-size: 15px;
+    }
+
+    .result {
+        padding: 18px;
+    }
+
+    .result h2 {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 18px 10px;
+    }
+
+    .card h3 {
+        font-size: 13px;
+    }
+
+    .card p {
+        font-size: 25px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 400px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .result {
+        padding: 12px;
+    }
+}
