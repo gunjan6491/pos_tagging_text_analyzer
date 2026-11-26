@@ -82,7 +82,7 @@ http://127.0.0.1:5000/
 
 ## Live Demo
 
-Add your deployed Render link here.
+(https://pos-tagging-text-analyzer-1.onrender.com/)
 
 ## Author
 
